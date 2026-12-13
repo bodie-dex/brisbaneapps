@@ -1,6 +1,6 @@
-# Mobile app development — landing page
+# Brisbane Apps — landing page
 
-A single-page, static landing page for a mobile app development studio. No build step: everything is in `index.html`.
+A single-page, static landing page for Brisbane Apps, a mobile app development studio. No build step: everything is in `index.html`.
 
 ## Preview locally
 
@@ -12,7 +12,7 @@ npx serve .
 
 ## Before launch
 
-- Replace the placeholders **Your Studio** and **hello@yourdomain.com** in `index.html`.
+- Replace the placeholder email **hello@yourdomain.com** in `index.html`.
 - Connect the contact form to a form service (e.g. [Formspree](https://formspree.io) or Netlify Forms). It currently only shows a confirmation message and does not send anything.
 
 ## Deploy

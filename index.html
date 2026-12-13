@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mobile app development</title>
-<meta name="claude:search" content="A landing page for a mobile app developer who builds iOS and Android apps. Visitors read the services, a week-by-week build timeline and common questions, then send a project enquiry through a contact form. Clean all-white look with black type, soft grey panels and an orange accent. Also known as an app development agency homepage or freelance app developer site.">
+<title>Brisbane Apps | Mobile app development</title>
+<meta name="claude:search" content="A landing page for Brisbane Apps, a mobile app development studio that builds iOS and Android apps. Visitors read the services, a week-by-week build timeline and common questions, then send a project enquiry through a contact form. Clean all-white look with black type, soft grey panels and an orange accent. Also known as an app development agency or studio homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -143,7 +143,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 </head>
 <body>
 <header><div class="wrap">
-  <a class="brand" href="#top"><i></i>Your Studio</a>
+  <a class="brand" href="#top"><i></i>Brisbane Apps</a>
   <nav><a href="#services">Services</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
   <a class="btn or" href="#contact">Get a quote</a>
 </div></header>
@@ -152,12 +152,12 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 <div class="hero"><div class="wrap">
   <span class="pill">Taking new projects</span>
   <h1>Apps your customers will <span>love to open.</span></h1>
-  <p class="sub">I design, build and launch iOS and Android apps — from the first sketch to the App Store and Google Play, and every update after.</p>
+  <p class="sub">We design, build and launch iOS and Android apps — from the first sketch to the App Store and Google Play, and every update after.</p>
   <div class="cta"><a class="btn or" href="#contact">Start your app</a><a class="btn out" href="#process">See how it works</a></div>
 </div></div>
 
 <section id="services"><div class="wrap">
-  <div class="head center" style="text-align:center"><h2>Everything your app needs</h2><p>One person from idea to launch, so nothing gets lost between design, code and the app stores.</p></div>
+  <div class="head center" style="text-align:center"><h2>Everything your app needs</h2><p>One team from idea to launch, so nothing gets lost between design, code and the app stores.</p></div>
   <div class="grid" id="svc"></div>
 </div></section>
 
@@ -168,8 +168,8 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 
 <section style="padding-top:0"><div class="wrap split">
   <div>
-    <h2>Working with me</h2>
-    <p style="color:var(--soft);font-size:18px;margin-bottom:24px">You deal directly with the person writing your code — no account managers, no hand-offs and no surprises on the invoice.</p>
+    <h2>Working with us</h2>
+    <p style="color:var(--soft);font-size:18px;margin-bottom:24px">You deal directly with the people writing your code — no account managers, no hand-offs and no surprises on the invoice.</p>
     <a class="btn" href="#contact">Talk about your idea</a>
   </div>
   <ul class="checks" id="checks"></ul>
@@ -183,7 +183,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 <section id="contact" class="contact" style="padding-top:0"><div class="wrap"><div class="box">
   <div>
     <h2>Have an app idea?</h2>
-    <p>Tell me what you want to build. I'll reply within two business days with questions, a rough timeline and a ballpark cost.</p>
+    <p>Tell us what you want to build. We'll reply within two business days with questions, a rough timeline and a ballpark cost.</p>
     <p style="font-size:16px;color:var(--ink)">Email: <a href="mailto:hello@yourdomain.com">hello@yourdomain.com</a></p>
   </div>
   <form id="f">
@@ -201,7 +201,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     <label>Where are you now?
       <select id="stage" name="stage"><option>Just an idea</option><option>Have designs</option><option>Have an existing app</option></select>
     </label>
-    <label>Tell me about the app<textarea id="msg" name="message" required></textarea></label>
+    <label>Tell us about the app<textarea id="msg" name="message" required></textarea></label>
     <button class="btn or" type="submit">Send enquiry</button>
     <div id="sent" role="status">Thanks — your message is ready. Connect a form service before launch so it reaches your inbox.</div>
     <p class="note">Form needs a backend (e.g. Formspree or Netlify Forms) before going live.</p>
@@ -209,7 +209,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 </div></div></section>
 </main>
 
-<footer><div class="wrap"><span>© <span id="yr"></span> Your Studio. Mobile app development.</span><span>Placeholder name and email — replace before launch.</span></div></footer>
+<footer><div class="wrap"><span>© <span id="yr"></span> Brisbane Apps. Mobile app development.</span><span>Placeholder email — replace before launch.</span></div></footer>
 
 <script>
 {
@@ -227,7 +227,7 @@ const time=[['Week 1','Discovery','Goals, users, must-have features and a fixed 
 document.getElementById('time').innerHTML=time.map(([w,h,p],i)=>`<div class="tt"><div class="n">${i+1}</div><em>${w}</em><h3>${h}</h3><p>${p}</p></div>`).join('');
 const checks=[['Fixed-scope quotes','You know the cost of the first version before work starts.'],['Your code, your accounts','Source code and store accounts belong to you from day one.'],['Weekly working builds','Install progress on your phone every week, not just at the end.'],['Built to grow','Clean architecture so new features don\'t mean a rewrite.']];
 document.getElementById('checks').innerHTML=checks.map(([b,s])=>`<li><b>${b}</b><span>${s}</span></li>`).join('');
-const faqs=[['How much does an app cost?','It depends on features and platforms. After a short call I send a fixed quote for the first version, so you know the price before any work starts.'],['Do I need designs already?','No. Many projects start from a rough idea or a few sketches — design is part of the process.'],['iOS, Android or both?','Usually both, built from one cross-platform codebase to save time and cost. Native is best for apps that lean heavily on device features.'],['Who owns the app?','You do. The code, designs and App Store and Google Play accounts are yours from day one.'],['What happens after launch?','I offer monthly support for OS updates, fixes and new features, or a clean handover to your own team.']];
+const faqs=[['How much does an app cost?','It depends on features and platforms. After a short call we send a fixed quote for the first version, so you know the price before any work starts.'],['Do I need designs already?','No. Many projects start from a rough idea or a few sketches — design is part of the process.'],['iOS, Android or both?','Usually both, built from one cross-platform codebase to save time and cost. Native is best for apps that lean heavily on device features.'],['Who owns the app?','You do. The code, designs and App Store and Google Play accounts are yours from day one.'],['What happens after launch?','We offer monthly support for OS updates, fixes and new features, or a clean handover to your own team.']];
 document.getElementById('faqs').innerHTML=faqs.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
 document.getElementById('yr').textContent=new Date().getFullYear();
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').style.display='block'});
