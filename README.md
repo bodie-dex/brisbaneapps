@@ -12,7 +12,6 @@ npx serve .
 
 ## Before launch
 
-- Replace the placeholder email **hello@yourdomain.com** in `index.html`.
 - Connect the contact form to a form service (e.g. [Formspree](https://formspree.io) or Netlify Forms). It currently only shows a confirmation message and does not send anything.
 
 ## Deploy
