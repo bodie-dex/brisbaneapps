@@ -10,9 +10,9 @@ Open `index.html` in a browser, or serve the folder:
 npx serve .
 ```
 
-## Before launch
+## Contact form
 
-- Connect the contact form to a form service (e.g. [Formspree](https://formspree.io) or Netlify Forms). It currently only shows a confirmation message and does not send anything.
+The form posts to Formspree (`https://formspree.io/f/mdezgyzz`), which emails each enquiry to the account's address. Change the form's `action` in `index.html` to use another form.
 
 ## Deploy
 

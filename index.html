@@ -133,6 +133,7 @@ textarea{min-height:120px;resize:vertical}
 .opts input:checked+span{border-color:var(--or);background:var(--ortint);color:var(--or2)}
 .opts input:focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
 #sent{display:none;padding:12px 14px;border-radius:12px;background:var(--ortint);color:var(--or2);font-weight:600}
+#sent.err{background:#fdecec;color:#b42318}
 .note{font-size:13px;color:var(--soft);margin:0}
 footer{border-top:1px solid var(--line);padding-block:28px;font-size:14px;color:var(--soft)}
 footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
@@ -186,16 +187,17 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     <p>Tell us what you want to build. We'll reply within two business days with questions, a rough timeline and a ballpark cost.</p>
     <p style="font-size:16px;color:var(--ink)">Email: <a href="mailto:team@brisbaneapps.com.au">team@brisbaneapps.com.au</a></p>
   </div>
-  <form id="f">
+  <form id="f" action="https://formspree.io/f/mdezgyzz" method="POST">
+    <input type="hidden" name="_subject" value="New app enquiry from brisbaneapps.com.au">
     <div class="two">
       <label>Name<input id="name" name="name" required autocomplete="name"></label>
       <label>Email<input id="email" name="email" type="email" required autocomplete="email"></label>
     </div>
     <div><div style="font-weight:600;font-size:15px;margin-bottom:6px">Platforms</div>
       <div class="opts">
-        <label><input type="checkbox" name="ios" checked><span>iOS</span></label>
-        <label><input type="checkbox" name="android" checked><span>Android</span></label>
-        <label><input type="checkbox" name="web"><span>Web admin</span></label>
+        <label><input type="checkbox" name="ios" value="yes" checked><span>iOS</span></label>
+        <label><input type="checkbox" name="android" value="yes" checked><span>Android</span></label>
+        <label><input type="checkbox" name="web" value="yes"><span>Web admin</span></label>
       </div>
     </div>
     <label>Where are you now?
@@ -203,8 +205,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     </label>
     <label>Tell us about the app<textarea id="msg" name="message" required></textarea></label>
     <button class="btn or" type="submit">Send enquiry</button>
-    <div id="sent" role="status">Thanks — your message is ready. Connect a form service before launch so it reaches your inbox.</div>
-    <p class="note">Form needs a backend (e.g. Formspree or Netlify Forms) before going live.</p>
+    <div id="sent" role="status" aria-live="polite"></div>
   </form>
 </div></div></section>
 </main>
@@ -230,7 +231,20 @@ document.getElementById('checks').innerHTML=checks.map(([b,s])=>`<li><b>${b}</b>
 const faqs=[['How much does an app cost?','It depends on features and platforms. After a short call we send a fixed quote for the first version, so you know the price before any work starts.'],['Do I need designs already?','No. Many projects start from a rough idea or a few sketches — design is part of the process.'],['iOS, Android or both?','Usually both, built from one cross-platform codebase to save time and cost. Native is best for apps that lean heavily on device features.'],['Who owns the app?','You do. The code, designs and App Store and Google Play accounts are yours from day one.'],['What happens after launch?','We offer monthly support for OS updates, fixes and new features, or a clean handover to your own team.']];
 document.getElementById('faqs').innerHTML=faqs.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
 document.getElementById('yr').textContent=new Date().getFullYear();
-document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').style.display='block'});
+const form=document.getElementById('f'),sent=document.getElementById('sent'),send=form.querySelector('button[type=submit]');
+const say=(text,err)=>{sent.textContent=text;sent.className=err?'err':'';sent.style.display='block'};
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  send.disabled=true;send.textContent='Sending…';
+  try{
+    const res=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+    if(!res.ok)throw new Error();
+    form.reset();
+    say("Thanks — we've got your enquiry and will reply within two business days.");
+  }catch{
+    say('Sorry, that didn\'t send. Please try again, or email us at team@brisbaneapps.com.au.',true);
+  }finally{send.disabled=false;send.textContent='Send enquiry'}
+});
 }
 </script>
 </body>
